@@ -2,10 +2,18 @@
 // SUBSCRIPTION RENEWAL ELIGIBILITY REGISTER
 // ==========================================
 
-const API_BASE =
-    window.location.port === "5000"
-        ? `${window.location.origin}/api`
-        : `http://${window.location.hostname || "localhost"}:5000/api`;
+const API_BASE = (() => {
+    try {
+        const override = localStorage.getItem("API_BASE_OVERRIDE");
+        if (override) return override;
+    } catch (e) {
+        // ignore storage restrictions
+    }
+    const separateFrontendPorts = new Set(["5500", "5501", "3000", "5173", "8080", ""]);
+    return separateFrontendPorts.has(window.location.port)
+        ? `http://${window.location.hostname || "localhost"}:5000/api`
+        : `${window.location.origin}/api`;
+})();
 
 let allRecords = [];
 
@@ -19,6 +27,28 @@ function formatDateOnly(value) {
     return date.toISOString().slice(0, 10);
 }
 
+function formatDateLocale(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+    return date.toLocaleDateString();
+}
+
+function showFeedback(elementId, message, type = "info") {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.textContent = message;
+    el.className = `feedback-banner feedback-${type}`;
+    el.style.display = "block";
+}
+
+function hideFeedback(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.style.display = "none";
+    el.textContent = "";
+}
+
 
 // ==========================================
 // ADD AND EDIT SUBSCRIPTION
@@ -30,8 +60,16 @@ const subscriptionForm =
 if (subscriptionForm) {
 
     const editId = sessionStorage.getItem("editSubscriptionId");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
 
     let editingRecord = null;
+
+    if (cancelEditBtn) {
+        cancelEditBtn.addEventListener("click", function() {
+            sessionStorage.removeItem("editSubscriptionId");
+            window.location.href = "view-subscriptions.html";
+        });
+    }
 
     // LOAD EXISTING DETAILS WHEN EDITING
 
@@ -44,7 +82,7 @@ if (subscriptionForm) {
 
             if (!response.ok || !result.success) {
                 sessionStorage.removeItem("editSubscriptionId");
-                alert(result.message || "Could not load subscription for editing.");
+                showFeedback("formFeedback", result.message || "Could not load subscription for editing.", "error");
                 return;
             }
 
@@ -59,8 +97,18 @@ if (subscriptionForm) {
             document.getElementById("phone").value =
                 editingRecord.phone || "";
 
-            document.getElementById("subscriptionType").value =
-                editingRecord.subscriptionType || "";
+            const typeSelect = document.getElementById("subscriptionType");
+            const existingType = editingRecord.subscriptionType || "";
+            if (
+                existingType &&
+                !Array.from(typeSelect.options).some(opt => opt.value === existingType)
+            ) {
+                const legacyOption = document.createElement("option");
+                legacyOption.value = existingType;
+                legacyOption.textContent = existingType;
+                typeSelect.appendChild(legacyOption);
+            }
+            typeSelect.value = existingType;
 
             document.getElementById("startDate").value =
                 formatDateOnly(editingRecord.startDate);
@@ -69,10 +117,10 @@ if (subscriptionForm) {
                 formatDateOnly(editingRecord.expiryDate);
 
             document.getElementById("paymentStatus").value =
-                editingRecord.paymentStatus || "";
+                editingRecord.paymentStatus || "Paid";
 
             document.getElementById("currentStatus").value =
-                editingRecord.subscriptionStatus || "";
+                editingRecord.subscriptionStatus || "Active";
 
             const formMode = document.getElementById("formMode");
             const saveButton = document.getElementById("saveButton");
@@ -85,8 +133,12 @@ if (subscriptionForm) {
             if (saveButton) {
                 saveButton.textContent = "Save Changes";
             }
+
+            if (cancelEditBtn) {
+                cancelEditBtn.style.display = "inline-block";
+            }
         } catch (error) {
-            alert("Unable to connect to the server while loading subscription details.");
+            showFeedback("formFeedback", "Unable to connect to the server while loading subscription details.", "error");
         }
     }
 
@@ -98,6 +150,7 @@ if (subscriptionForm) {
     subscriptionForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
+        hideFeedback("formFeedback");
 
         const saveButton = document.getElementById("saveButton");
         if (saveButton && saveButton.disabled) return;
@@ -116,7 +169,7 @@ if (subscriptionForm) {
         // DATE VALIDATION
 
         if (payload.expiryDate < payload.startDate) {
-            alert("Expiry date cannot be before start date.");
+            showFeedback("formFeedback", "Expiry date cannot be before start date.", "error");
             return;
         }
 
@@ -140,22 +193,22 @@ if (subscriptionForm) {
             const result = await response.json();
 
             if (!response.ok || !result.success) {
-                alert(result.message || "Failed to save subscription.");
+                showFeedback("formFeedback", result.message || "Failed to save subscription.", "error");
                 return;
             }
 
-            alert(
-                editingRecord
-                    ? "Subscription updated successfully!"
-                    : "Subscription saved successfully!"
-            );
+            if (editingRecord) {
+                sessionStorage.removeItem("editSubscriptionId");
+                sessionStorage.setItem("tableFlashMessage", "Subscription updated successfully!");
+                window.location.href = "view-subscriptions.html";
+                return;
+            }
 
-            sessionStorage.removeItem("editSubscriptionId");
+            showFeedback("formFeedback", "Subscription added successfully!", "success");
             subscriptionForm.reset();
-            window.location.href = "view-subscriptions.html";
 
         } catch (error) {
-            alert("Unable to connect to the server. Please verify the backend is running.");
+            showFeedback("formFeedback", "Unable to connect to the server. Please verify the backend is running.", "error");
         } finally {
             if (saveButton) saveButton.disabled = false;
         }
@@ -173,7 +226,7 @@ const subscriptionTable =
     document.getElementById("subscriptionTable");
 
 
-function displaySubscriptions(records = allRecords) {
+function displaySubscriptions(records = allRecords, isFiltered = false) {
 
     if (!subscriptionTable) return;
 
@@ -185,7 +238,7 @@ function displaySubscriptions(records = allRecords) {
         subscriptionTable.innerHTML = `
             <tr>
                 <td colspan="9" style="text-align:center;padding:25px;">
-                    No subscription records available.
+                    ${isFiltered ? "No records found matching your search." : "No subscription records available."}
                 </td>
             </tr>
         `;
@@ -204,8 +257,8 @@ function displaySubscriptions(records = allRecords) {
             record.email,
             record.phone,
             record.subscriptionType,
-            formatDateOnly(record.startDate),
-            formatDateOnly(record.expiryDate),
+            formatDateLocale(record.startDate),
+            formatDateLocale(record.expiryDate),
             record.paymentStatus,
             record.subscriptionStatus
         ];
@@ -229,31 +282,27 @@ function displaySubscriptions(records = allRecords) {
         // ACTION COLUMN
 
         const actionCell = document.createElement("td");
+        actionCell.style.padding = "12px";
+        actionCell.style.borderBottom = "1px solid #ddd";
 
+        const actionGroup = document.createElement("div");
+        actionGroup.className = "action-btn-group";
+
+        // CHECK ELIGIBILITY BUTTON
+        const eligibilityButton = document.createElement("button");
+        eligibilityButton.textContent = "Check Eligibility";
+        eligibilityButton.className = "btn-eligibility";
+        eligibilityButton.dataset.id = record._id;
+        actionGroup.appendChild(eligibilityButton);
 
         // EDIT BUTTON
 
         const editButton = document.createElement("button");
 
         editButton.textContent = "Edit";
-
+        editButton.className = "btn-edit";
         editButton.dataset.id = record._id;
-
-        editButton.style.background = "#2563eb";
-
-        editButton.style.color = "white";
-
-        editButton.style.border = "none";
-
-        editButton.style.padding = "8px 12px";
-
-        editButton.style.borderRadius = "5px";
-
-        editButton.style.cursor = "pointer";
-
-        editButton.style.marginRight = "8px";
-
-        actionCell.appendChild(editButton);
+        actionGroup.appendChild(editButton);
 
 
         // DELETE BUTTON
@@ -261,24 +310,11 @@ function displaySubscriptions(records = allRecords) {
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
-
+        deleteButton.className = "btn-delete";
         deleteButton.dataset.id = record._id;
+        actionGroup.appendChild(deleteButton);
 
-        deleteButton.style.background = "#dc2626";
-
-        deleteButton.style.color = "white";
-
-        deleteButton.style.border = "none";
-
-        deleteButton.style.padding = "8px 12px";
-
-        deleteButton.style.borderRadius = "5px";
-
-        deleteButton.style.cursor = "pointer";
-
-        actionCell.appendChild(deleteButton);
-
-
+        actionCell.appendChild(actionGroup);
         row.appendChild(actionCell);
 
         subscriptionTable.appendChild(row);
@@ -290,6 +326,12 @@ function displaySubscriptions(records = allRecords) {
 
 async function loadSubscriptions() {
     if (!subscriptionTable) return;
+
+    const flash = sessionStorage.getItem("tableFlashMessage");
+    if (flash) {
+        sessionStorage.removeItem("tableFlashMessage");
+        showFeedback("tableFeedback", flash, "success");
+    }
 
     try {
         const response = await fetch(`${API_BASE}/subscriptions`);
@@ -307,7 +349,7 @@ async function loadSubscriptions() {
         }
 
         allRecords = result.data || [];
-        displaySubscriptions(allRecords);
+        displaySubscriptions(allRecords, false);
     } catch (error) {
         subscriptionTable.innerHTML = `
             <tr>
@@ -324,7 +366,7 @@ loadSubscriptions();
 
 
 // ==========================================
-// EDIT AND DELETE SUBSCRIPTION
+// EDIT, DELETE AND ELIGIBILITY ACTIONS
 // ==========================================
 
 if (subscriptionTable) {
@@ -336,6 +378,41 @@ if (subscriptionTable) {
         if (!button) return;
 
         const id = button.dataset.id;
+
+
+        // CHECK ELIGIBILITY (ROW LEVEL)
+        if (button.textContent === "Check Eligibility") {
+            hideFeedback("tableFeedback");
+            const panel = document.getElementById("rowEligibilityResult");
+            const msgEl = document.getElementById("rowEligibilityMessage");
+
+            try {
+                const response = await fetch(
+                    `${API_BASE}/eligibility/${encodeURIComponent(id)}`
+                );
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    showFeedback("tableFeedback", result.message || "Failed to check eligibility.", "error");
+                    return;
+                }
+
+                const { subscription, eligibilityStatus, eligibilityReason } = result.data;
+
+                if (panel && msgEl) {
+                    panel.style.display = "block";
+                    msgEl.innerHTML = `
+                        <strong>Subscriber:</strong> ${escapeHTML(subscription.subscriberName)}<br>
+                        <strong>Email:</strong> ${escapeHTML(subscription.email)}<br>
+                        <strong>Eligibility Status:</strong> ${escapeHTML(eligibilityStatus)}<br>
+                        <strong>Reason:</strong> ${escapeHTML(eligibilityReason)}
+                    `;
+                }
+            } catch (error) {
+                showFeedback("tableFeedback", "Unable to connect to the server while checking eligibility.", "error");
+            }
+            return;
+        }
 
 
         // EDIT SUBSCRIPTION
@@ -355,6 +432,7 @@ if (subscriptionTable) {
         if (button.textContent === "Delete") {
 
             if (button.disabled) return;
+            hideFeedback("tableFeedback");
 
             const confirmDelete = confirm(
                 "Are you sure you want to delete this subscription?"
@@ -371,15 +449,15 @@ if (subscriptionTable) {
                     const result = await response.json();
 
                     if (!response.ok || !result.success) {
-                        alert(result.message || "Failed to delete subscription.");
+                        showFeedback("tableFeedback", result.message || "Failed to delete subscription.", "error");
                         return;
                     }
 
                     await loadSubscriptions();
                     await updateDashboard();
-                    alert("Subscription deleted successfully!");
+                    showFeedback("tableFeedback", "Subscription deleted successfully!", "success");
                 } catch (error) {
-                    alert("Unable to connect to the server. Delete failed.");
+                    showFeedback("tableFeedback", "Unable to connect to the server. Delete failed.", "error");
                 } finally {
                     button.disabled = false;
                 }
@@ -397,25 +475,52 @@ if (subscriptionTable) {
 // ==========================================
 
 const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
 
-if (searchInput) {
+function runSearch(fromButton = false) {
+    if (!searchInput) return;
+    hideFeedback("tableFeedback");
 
-    searchInput.addEventListener("input", function() {
+    const searchText = searchInput.value.trim().toLowerCase();
 
-        const searchText = searchInput.value.trim().toLowerCase();
+    if (!searchText) {
+        displaySubscriptions(allRecords, false);
+        if (fromButton) {
+            showFeedback("tableFeedback", "Showing all subscription records. Enter a name, email, or ID to search.", "info");
+        }
+        return;
+    }
 
-        const filteredRecords = allRecords.filter(function(record) {
+    const filteredRecords = allRecords.filter(function(record) {
 
-            return (record.subscriberName || "").toLowerCase().includes(searchText) ||
-                   (record.email || "").toLowerCase().includes(searchText) ||
-                   (record._id || "").toLowerCase().includes(searchText);
-
-        });
-
-        displaySubscriptions(filteredRecords);
+        return (record.subscriberName || "").toLowerCase().includes(searchText) ||
+               (record.email || "").toLowerCase().includes(searchText) ||
+               (record._id || "").toLowerCase().includes(searchText);
 
     });
 
+    displaySubscriptions(filteredRecords, true);
+}
+
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        runSearch(false);
+    });
+}
+
+if (searchBtn) {
+    searchBtn.addEventListener("click", function() {
+        runSearch(true);
+    });
+}
+
+if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", function() {
+        if (searchInput) searchInput.value = "";
+        hideFeedback("tableFeedback");
+        displaySubscriptions(allRecords, false);
+    });
 }
 
 

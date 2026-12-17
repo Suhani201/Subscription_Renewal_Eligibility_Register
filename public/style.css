@@ -198,6 +198,10 @@ nav a.active {
         flex-direction: column;
     }
 
+    .search-bar {
+        flex-direction: column;
+    }
+
 }
 
 /* Add Subscription Form */
@@ -247,7 +251,11 @@ nav a.active {
 }
 
 #subscriptionForm .reset-btn {
-    background: #64748b;
+    background: #475569;
+}
+
+#subscriptionForm .cancel-btn {
+    background: #b91c1c;
 }
 
 /* Check Eligibility Form */
@@ -266,6 +274,7 @@ nav a.active {
 }
 
 #eligibilityForm input {
+    display: block;
     width: 100%;
     padding: 13px;
     border: 1px solid #cbd5e1;
@@ -295,45 +304,111 @@ nav a.active {
 }
 
 #eligibilityForm .reset-btn {
-    background: #64748b;
+    background: #475569;
 }
 
-/* Check Eligibility Page Styling */
+/* Search, Feedback, and Action Controls */
 
-#eligibilityForm {
-    margin-top: 25px;
-    max-width: 750px;
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    align-items: stretch;
 }
 
-#eligibilityForm label {
-    display: block;
-    margin-top: 20px;
-    margin-bottom: 8px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-#eligibilityForm input {
-    display: block;
-    width: 100%;
+.search-bar input {
+    flex: 1;
     padding: 13px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 14px;
-    background: white;
 }
 
-#eligibilityForm button {
+.search-btn,
+.clear-btn {
     border: none;
     cursor: pointer;
-    background: #2563eb;
     color: white;
-    padding: 13px 20px;
+    padding: 12px 18px;
     border-radius: 6px;
-    margin-top: 25px;
     font-size: 14px;
 }
 
-#eligibilityForm .reset-btn {
-    background: #64748b;
+.search-btn {
+    background: #2563eb;
+}
+
+.search-btn:hover {
+    background: #1d4ed8;
+}
+
+.clear-btn {
+    background: #475569;
+}
+
+.clear-btn:hover {
+    background: #334155;
+}
+
+.feedback-banner {
+    margin: 15px 0;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.feedback-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.feedback-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.feedback-info {
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+}
+
+.eligibility-panel {
+    margin: 15px 0 20px;
+    padding: 18px;
+    background: #f4f6fb;
+    border-left: 5px solid #2563eb;
+    border-radius: 8px;
+}
+
+.action-btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-eligibility,
+.btn-edit,
+.btn-delete {
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-eligibility {
+    background: #0f766e;
+}
+
+.btn-edit {
+    background: #2563eb;
+}
+
+.btn-delete {
+    background: #dc2626;
 }

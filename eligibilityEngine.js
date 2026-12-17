@@ -21,11 +21,18 @@ function checkEligibility(subscription) {
         "subscriptionStatus"
     ];
 
+    const dateFields = new Set(["startDate", "expiryDate"]);
+
     for (const field of requiredFields) {
+        const value = subscription[field];
+        const isNumericDate =
+            dateFields.has(field) &&
+            typeof value === "number" &&
+            Number.isFinite(value);
 
         if (
-            typeof subscription[field] !== "string" ||
-            subscription[field].trim() === ""
+            !isNumericDate &&
+            (typeof value !== "string" || value.trim() === "")
         ) {
             return {
                 status: "Needs Correction",
@@ -54,6 +61,14 @@ function checkEligibility(subscription) {
 
     // RULE 5: Validate date format
     function parseDate(value) {
+        if (typeof value === "number" && Number.isFinite(value)) {
+            const numericDate = new Date(value);
+            if (isNaN(numericDate.getTime())) {
+                return null;
+            }
+            numericDate.setUTCHours(0, 0, 0, 0);
+            return numericDate;
+        }
 
         if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
             return null;

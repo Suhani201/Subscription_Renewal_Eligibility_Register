@@ -37,6 +37,8 @@
             <p id="formMode">Add a new subscription.</p>
             <p>Fill in the subscription information below.</p>
 
+            <div id="formFeedback" class="feedback-banner" role="status" aria-live="polite" style="display:none;"></div>
+
             <form id="subscriptionForm">
 
                 <label for="subscriberName">Subscriber Name</label>
@@ -68,9 +70,9 @@
                 <label for="subscriptionType">Subscription Type</label>
                 <select id="subscriptionType" required>
                     <option value="">Select subscription type</option>
-                    <option value="Monthly">Monthly</option>
-                    <option value="Quarterly">Quarterly</option>
-                    <option value="Yearly">Yearly</option>
+                    <option value="Basic">Basic</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Premium">Premium</option>
                 </select>
 
                 <label for="startDate">Start Date</label>
@@ -81,15 +83,13 @@
 
                 <label for="paymentStatus">Payment Status</label>
                 <select id="paymentStatus" required>
-                    <option value="">Select payment status</option>
-                    <option value="Paid">Paid</option>
+                    <option value="Paid" selected>Paid</option>
                     <option value="Unpaid">Unpaid</option>
                 </select>
 
-                <label for="currentStatus">Current Status</label>
+                <label for="currentStatus">Subscription Status</label>
                 <select id="currentStatus" required>
-                    <option value="">Select current status</option>
-                    <option value="Active">Active</option>
+                    <option value="Active" selected>Active</option>
                     <option value="Inactive">Inactive</option>
                 </select>
 
@@ -101,6 +101,10 @@
 
                     <button type="reset" class="reset-btn">
                         Clear Form
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" class="cancel-btn" style="display:none;">
+                        Cancel
                     </button>
 
                 </div>

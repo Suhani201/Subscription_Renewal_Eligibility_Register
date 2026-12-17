@@ -250,7 +250,7 @@ const checkSubscriptionEligibility = async (req, res) => {
 
         subscription.eligibilityStatus = eligibility.status;
         subscription.eligibilityReason = eligibility.reason;
-        await subscription.save();
+        await subscription.save({ validateBeforeSave: false });
 
         res.status(200).json({
             success: true,

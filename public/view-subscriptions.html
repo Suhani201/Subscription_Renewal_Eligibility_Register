@@ -34,21 +34,32 @@
             <h2>Subscription Records</h2>
             <p>View and search registered subscription details.</p>
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search by subscriber name or email..."
-                style="width:100%; padding:13px; margin:20px 0; border:1px solid #cbd5e1; border-radius:6px;"
-            >
+            <div class="search-bar">
+                <input
+                    type="text"
+                    id="searchInput"
+                    aria-label="Search subscriptions"
+                    placeholder="Search by subscriber name, email, or subscription ID..."
+                >
+                <button type="button" id="searchBtn" class="search-btn">Search</button>
+                <button type="button" id="clearSearchBtn" class="clear-btn">Clear</button>
+            </div>
+
+            <div id="tableFeedback" class="feedback-banner" role="status" aria-live="polite" style="display:none;"></div>
+
+            <div id="rowEligibilityResult" class="eligibility-panel" role="region" aria-label="Eligibility check result" style="display:none;">
+                <h3>Eligibility Result</h3>
+                <p id="rowEligibilityMessage"></p>
+            </div>
 
             <div style="overflow-x:auto;">
                 <table style="width:100%; border-collapse:collapse; min-width:800px;">
                     <thead>
                         <tr style="background:#eaf0fb;">
-                            <th>Subscriber Name</th>
+                            <th>Name</th>
                             <th>Email</th>
                             <th>Phone</th>
-                            <th>Subscription Type</th>
+                            <th>Type</th>
                             <th>Start Date</th>
                             <th>Expiry Date</th>
                             <th>Payment</th>
