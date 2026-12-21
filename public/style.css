@@ -412,3 +412,602 @@ nav a.active {
 .btn-delete {
     background: #dc2626;
 }
+
+/* =====================================
+   SUBSCRIPTION RECORDS - PREMIUM DESIGN
+===================================== */
+
+.information {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(30, 41, 59, 0.06);
+}
+
+.information h2 {
+    color: #172554;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.information > p {
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+/* Search section */
+
+.search-bar {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 15px 18px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #3975e8;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(57, 117, 232, 0.10);
+}
+
+.search-btn,
+.clear-btn {
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.search-btn {
+    background: #2563eb;
+}
+
+.search-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.clear-btn {
+    background: #475569;
+}
+
+.clear-btn:hover {
+    background: #334155;
+}
+
+/* Subscription table */
+
+.information > div[style*="overflow-x"] {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto !important;
+    margin-top: 25px;
+    background: white;
+}
+
+.information table {
+    width: 100%;
+    min-width: 1100px !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.information table thead tr {
+    background: #172554 !important;
+}
+
+.information table th {
+    background: #172554 !important;
+    color: #ffffff;
+    padding: 17px 15px !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border: none;
+}
+
+.information table th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+.information table th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+.information table td {
+    padding: 17px 15px !important;
+    color: #334155;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f5 !important;
+    white-space: nowrap;
+}
+
+.information table tbody tr {
+    background: #ffffff;
+    transition: background 0.2s;
+}
+
+.information table tbody tr:hover {
+    background: #f3f7ff;
+}
+
+.information table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Payment and subscription status */
+
+.information table td:nth-child(7) {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.information table td:nth-child(8) {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+/* Action buttons */
+
+.action-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 105px;
+}
+
+.btn-eligibility,
+.btn-edit,
+.btn-delete {
+    padding: 10px 13px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-eligibility {
+    background: #0f766e;
+}
+
+.btn-eligibility:hover {
+    background: #115e59;
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background: #2563eb;
+}
+
+.btn-edit:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #dc2626;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* Eligibility result */
+
+.eligibility-panel {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid #2563eb;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.eligibility-panel h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+/* Feedback */
+
+.feedback-banner {
+    border-radius: 9px;
+    padding: 15px 18px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .information {
+        padding: 18px;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+
+    .search-bar button {
+        width: 100%;
+    }
+
+    .information h2 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================
+   ADD SUBSCRIPTION - PREMIUM FORM DESIGN
+===================================== */
+
+#subscriptionForm {
+    max-width: 850px;
+    margin-top: 22px;
+    padding: 25px;
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+#subscriptionForm label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    color: #263b5c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#subscriptionForm input,
+#subscriptionForm select {
+    width: 100%;
+    height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #d5deeb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#subscriptionForm input:hover,
+#subscriptionForm select:hover {
+    border-color: #94a3b8;
+}
+
+#subscriptionForm input:focus,
+#subscriptionForm select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+#subscriptionForm .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+#subscriptionForm button {
+    padding: 13px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: all 0.2s ease;
+}
+
+#subscriptionForm #saveButton {
+    background: #2563eb;
+}
+
+#subscriptionForm #saveButton:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#subscriptionForm .reset-btn {
+    background: #475569;
+}
+
+#subscriptionForm .reset-btn:hover {
+    background: #334155;
+}
+
+#subscriptionForm .cancel-btn {
+    background: #dc2626;
+}
+
+#subscriptionForm .cancel-btn:hover {
+    background: #b91c1c;
+}
+
+#formFeedback {
+    margin-top: 20px;
+    border-radius: 9px;
+}
+
+/* Add form responsive */
+
+@media (max-width: 768px) {
+    #subscriptionForm {
+        padding: 16px;
+    }
+
+    #subscriptionForm .action-buttons {
+        flex-direction: column;
+    }
+
+    #subscriptionForm button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   COMPACT SUBSCRIPTION RECORDS
+===================================== */
+
+/* Reduce space inside each record */
+
+.information table td {
+    padding: 9px 12px !important;
+    line-height: 1.35;
+    font-size: 13px;
+}
+
+/* Compact table headings */
+
+.information table th {
+    padding: 12px !important;
+    font-size: 13px;
+}
+
+/* Reduce gap between action buttons */
+
+.action-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 95px;
+}
+
+/* Smaller action buttons */
+
+.btn-eligibility,
+.btn-edit,
+.btn-delete {
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+/* Compact table appearance */
+
+.information table tbody tr:hover {
+    background: #f1f5ff;
+}
+
+/* Reduce unnecessary space around table */
+
+.information table {
+    margin-top: 10px;
+}
+
+/* =====================================
+   SOFT PASTEL BUTTON COLORS
+===================================== */
+
+/* Search button - Light Blue */
+.search-btn,
+.btn-edit {
+    background: #dbeafe !important;
+    color: #1e40af !important;
+    border: 1px solid #bfdbfe !important;
+}
+
+.search-btn:hover,
+.btn-edit:hover {
+    background: #bfdbfe !important;
+    color: #1e3a8a !important;
+}
+
+/* Clear button - Soft Grey */
+.clear-btn {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.clear-btn:hover {
+    background: #e2e8f0 !important;
+}
+
+/* Check Eligibility - Light Green */
+.btn-eligibility {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border: 1px solid #bbf7d0 !important;
+}
+
+.btn-eligibility:hover {
+    background: #bbf7d0 !important;
+    color: #14532d !important;
+}
+
+/* Delete - Light Red */
+.btn-delete {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+}
+
+.btn-delete:hover {
+    background: #fecaca !important;
+    color: #991b1b !important;
+}
+
+/* Add Subscription - Light Blue */
+#subscriptionForm #saveButton {
+    background: #dbeafe !important;
+    color: #1e40af !important;
+    border: 1px solid #bfdbfe !important;
+}
+
+#subscriptionForm #saveButton:hover {
+    background: #bfdbfe !important;
+}
+
+/* Reset - Light Grey */
+#subscriptionForm .reset-btn {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Cancel - Light Red */
+#subscriptionForm .cancel-btn {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+}
+
+/* Common button styling */
+.search-btn,
+.clear-btn,
+.btn-edit,
+.btn-delete,
+.btn-eligibility,
+#subscriptionForm button {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.search-btn:hover,
+.clear-btn:hover,
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-eligibility:hover {
+    transform: translateY(-1px);
+}
+
+/* =====================================
+   LIGHT BACKGROUND & COMPACT RECORDS
+===================================== */
+
+/* Main page background */
+body {
+    background-color: #f4f7fc !important;
+}
+
+/* Records content area */
+.information {
+    background: #ffffff !important;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(30, 64, 175, 0.04);
+}
+
+/* Light table background */
+.information table {
+    background: #ffffff !important;
+    border-collapse: collapse !important;
+}
+
+/* Table heading */
+.information table thead tr {
+    background: #eaf1fc !important;
+}
+
+/* Light blue heading text */
+.information table th {
+    background: #eaf1fc !important;
+    color: #263b5c !important;
+    border-bottom: 1px solid #d8e2f0 !important;
+    font-weight: 650;
+}
+
+/* Reduce vertical space between records */
+.information table td {
+    padding: 8px 12px !important;
+    line-height: 1.3 !important;
+    font-size: 13px !important;
+}
+
+/* Thin separator lines */
+.information table tbody tr td {
+    border-bottom: 1px solid #e8edf5 !important;
+}
+
+/* Soft alternate row background */
+.information table tbody tr:nth-child(even) {
+    background: #f8faff !important;
+}
+
+.information table tbody tr:nth-child(odd) {
+    background: #ffffff !important;
+}
+
+/* Subtle hover effect */
+.information table tbody tr:hover {
+    background: #edf4ff !important;
+}
+
+/* Compact action buttons */
+.action-btn-group {
+    gap: 4px !important;
+}
+
+.btn-eligibility,
+.btn-edit,
+.btn-delete {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+}
+
+/* Search area */
+.search-bar input {
+    background: #f8faff !important;
+    border: 1px solid #dce5f1 !important;
+}
+
+/* Thin border around table */
+.information > div[style*="overflow-x"] {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px;
+    overflow-x: auto !important;
+}
+
+/* Light background for add subscription form */
+#subscriptionForm {
+    background: #f8faff !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .information {
+        padding: 16px !important;
+    }
+
+    .information table td {
+        padding: 8px !important;
+    }
+}
